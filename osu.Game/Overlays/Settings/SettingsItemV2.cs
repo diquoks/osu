@@ -142,13 +142,17 @@ namespace osu.Game.Overlays.Settings
         {
             get
             {
-                var filterTerms = new List<LocalisableString>(Keywords.Select(k => (LocalisableString)k));
-                filterTerms.AddRange(Control.FilterTerms);
+                foreach (string keyword in Keywords)
+                    yield return keyword;
+
+                foreach (var term in Control.FilterTerms)
+                    yield return term;
+
+                if (Note.Value != null)
+                    yield return Note.Value.Text;
 
                 if (HasClassicDefault)
-                    filterTerms.Add(CLASSIC_DEFAULT_SEARCH_TERM);
-
-                return filterTerms;
+                    yield return CLASSIC_DEFAULT_SEARCH_TERM;
             }
         }
 
