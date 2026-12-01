@@ -26,7 +26,17 @@ namespace osu.Game.Overlays.Settings.Sections.Audio
     {
         private const int notch_container_height = 10;
 
-        public IEnumerable<LocalisableString> FilterTerms => filterableGroup.FilterTerms;
+        public IEnumerable<LocalisableString> FilterTerms
+        {
+            get
+            {
+                foreach (var term in filterableGroup.FilterTerms)
+                    yield return term;
+
+                if (hintNote.Current.Value != null)
+                    yield return hintNote.Current.Value.Text;
+            }
+        }
 
         public bool MatchingFilter
         {
