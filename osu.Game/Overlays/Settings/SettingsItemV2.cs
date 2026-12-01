@@ -17,6 +17,7 @@ namespace osu.Game.Overlays.Settings
         public readonly IFormControl Control;
 
         private readonly SettingsRevertToDefaultButton revertButton;
+        private readonly SettingsNote settingsNote;
 
         private readonly BindableBool controlDefault = new BindableBool(true);
         private readonly BindableBool controlEnabled = new BindableBool(true);
@@ -66,7 +67,7 @@ namespace osu.Game.Overlays.Settings
                             }
                         }
                     },
-                    new SettingsNote
+                    settingsNote = new SettingsNote
                     {
                         RelativeSizeAxes = Axes.X,
                         Current = { BindTarget = Note },
@@ -148,8 +149,8 @@ namespace osu.Game.Overlays.Settings
                 foreach (var term in Control.FilterTerms)
                     yield return term;
 
-                if (Note.Value != null)
-                    yield return Note.Value.Text;
+                foreach (var term in settingsNote.FilterTerms)
+                    yield return term;
 
                 if (HasClassicDefault)
                     yield return CLASSIC_DEFAULT_SEARCH_TERM;
