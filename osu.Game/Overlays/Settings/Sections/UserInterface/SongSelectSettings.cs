@@ -35,7 +35,7 @@ namespace osu.Game.Overlays.Settings.Sections.UserInterface
                     Current = config.GetBindable<bool>(OsuSetting.SeparateAllDifficulties),
                 })
                 {
-                    Keywords = new[] { "grouping" }
+                    Keywords = new[] { "split", "ungrouping", "beatmapset", "difficulty" }
                 },
                 new SettingsItemV2(new FormEnumDropdown<RandomSelectAlgorithm>
                 {
