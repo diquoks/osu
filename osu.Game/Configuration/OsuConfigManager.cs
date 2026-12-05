@@ -46,6 +46,7 @@ namespace osu.Game.Configuration
             SetDefault(OsuSetting.BeatmapDetailModsFilter, false);
 
             SetDefault(OsuSetting.ShowConvertedBeatmaps, true);
+            SetDefault(OsuSetting.SeparateAllDifficulties, false);
             SetDefault(OsuSetting.DisplayStarsMinimum, 0.0, 0, 10, 0.1);
             SetDefault(OsuSetting.DisplayStarsMaximum, 10.1, 0, 10.1, 0.1);
 
@@ -401,6 +402,7 @@ namespace osu.Game.Configuration
         Version,
         ShowFirstRunSetup,
         ShowConvertedBeatmaps,
+        SeparateAllDifficulties,
         Skin,
         ScreenshotFormat,
         ScreenshotCaptureMenuCursor,

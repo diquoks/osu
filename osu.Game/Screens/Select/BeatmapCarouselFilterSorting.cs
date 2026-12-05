@@ -128,6 +128,10 @@ namespace osu.Game.Screens.Select
             if (comparison == 0)
                 comparison = b.BeatmapSet!.ID.CompareTo(a.BeatmapSet!.ID);
 
+            // If the user's preference is to separate all difficulties, fallback to StarRating to roughly match stable's behaviour.
+            if (!aggregate && comparison == 0)
+                comparison = a.StarRating.CompareTo(b.StarRating);
+
             return comparison;
         }
 
