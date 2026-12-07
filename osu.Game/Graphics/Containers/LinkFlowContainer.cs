@@ -68,24 +68,22 @@ namespace osu.Game.Graphics.Containers
             AddText(text.Substring(previousLinkEnd), creationParameters);
         }
 
-        public void AddLink(LocalisableString text, string url, Action<SpriteText> creationParameters = null) =>
-            createLink(CreateChunkFor(text, true, CreateSpriteText, creationParameters), new LinkDetails(LinkAction.External, url), url);
+        public void AddLink(LocalisableString text, string url, Action<SpriteText> creationParameters = null)
+            => createLink(CreateChunkFor(text, true, CreateSpriteText, creationParameters), new LinkDetails(LinkAction.External, url), url);
 
-        public void AddLink(LocalisableString text, Action action, string tooltipText = null, Action<SpriteText> creationParameters = null)
+        public void AddLink(LocalisableString text, Action action, LocalisableString? tooltipText = null, Action<SpriteText> creationParameters = null)
             => createLink(CreateChunkFor(text, true, CreateSpriteText, creationParameters), new LinkDetails(LinkAction.Custom, string.Empty), tooltipText, action);
 
-        public void AddLink(LocalisableString text, LinkAction action, object argument, string tooltipText = null, Action<SpriteText> creationParameters = null)
+        public void AddLink(LocalisableString text, LinkAction action, object argument, LocalisableString? tooltipText = null, Action<SpriteText> creationParameters = null)
             => createLink(CreateChunkFor(text, true, CreateSpriteText, creationParameters), new LinkDetails(action, argument), tooltipText);
 
-        public void AddLink(IEnumerable<SpriteText> text, LinkAction action, object linkArgument, string tooltipText = null)
-        {
-            createLink(new TextPartManual(text), new LinkDetails(action, linkArgument), tooltipText);
-        }
+        public void AddLink(IEnumerable<SpriteText> text, LinkAction action, object linkArgument, LocalisableString? tooltipText = null)
+            => createLink(new TextPartManual(text), new LinkDetails(action, linkArgument), tooltipText);
 
         public void AddUserLink(IUser user, Action<SpriteText> creationParameters = null)
             => createLink(CreateChunkFor(user.Username, true, CreateSpriteText, creationParameters), new LinkDetails(LinkAction.OpenUserProfile, user), ContextMenuStrings.ViewProfile);
 
-        private void createLink(ITextPart textPart, LinkDetails link, LocalisableString tooltipText, Action action = null)
+        private void createLink(ITextPart textPart, LinkDetails link, LocalisableString? tooltipText = null, Action action = null)
         {
             Action onClickAction = () =>
             {
@@ -98,7 +96,7 @@ namespace osu.Game.Graphics.Containers
                     host.OpenUrlExternally(link.Argument.ToString());
             };
 
-            AddPart(new TextLink(textPart, tooltipText, onClickAction));
+            AddPart(new TextLink(textPart, tooltipText ?? string.Empty, onClickAction));
         }
 
         private class TextLink : TextPart
