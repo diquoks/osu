@@ -10,6 +10,7 @@ using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Game.Graphics.Containers;
 using osu.Game.Online.Chat;
+using osu.Game.Resources.Localisation.Web;
 
 namespace osu.Game.Overlays.Chat.Listing
 {
@@ -78,7 +79,7 @@ namespace osu.Game.Overlays.Chat.Listing
         {
             public ChannelListingChannel()
             {
-                Name = "Add more channels";
+                Name = ChatStrings.ChannelsJoin.ToString();
                 Type = ChannelType.System;
             }
         }
