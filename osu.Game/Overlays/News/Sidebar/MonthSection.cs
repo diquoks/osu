@@ -20,6 +20,7 @@ using System.Diagnostics;
 using osu.Framework.Audio;
 using osu.Framework.Audio.Sample;
 using osu.Framework.Extensions.LocalisationExtensions;
+using osu.Game.Localisation;
 using osu.Game.Online.Chat;
 
 namespace osu.Game.Overlays.News.Sidebar
@@ -130,7 +131,7 @@ namespace osu.Game.Overlays.News.Sidebar
             {
                 RelativeSizeAxes = Axes.X;
                 AutoSizeAxes = Axes.Y;
-                AddLink(post.Title, LinkAction.External, @"/home/news/" + post.Slug, "view in browser");
+                AddLink(post.Title, LinkAction.External, @"/home/news/" + post.Slug, CommonStrings.ViewInBrowser);
             }
         }
 
