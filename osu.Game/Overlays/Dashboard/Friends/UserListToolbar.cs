@@ -16,12 +16,15 @@ namespace osu.Game.Overlays.Dashboard.Friends
 
         public Bindable<OverlayPanelDisplayStyle> DisplayStyle => styleControl.Current;
 
+        public Bindable<RelationshipType> RelationshipType => relationshipControl.Current;
+
         private readonly Bindable<OverlayPanelDisplayStyle> configDisplayStyle = new Bindable<OverlayPanelDisplayStyle>();
 
         private readonly bool supportsBrickMode;
 
         private readonly UserSortTabControl sortControl;
         private readonly OverlayPanelDisplayStyleControl styleControl;
+        private readonly OverlayRelationshipTypeControl relationshipControl;
 
         public UserListToolbar(bool supportsBrickMode = true, bool supportsSort = true)
         {
@@ -46,7 +49,12 @@ namespace osu.Game.Overlays.Dashboard.Friends
                     {
                         Anchor = Anchor.Centre,
                         Origin = Anchor.Centre,
-                    }
+                    },
+                    relationshipControl = new OverlayRelationshipTypeControl
+                    {
+                        Anchor = Anchor.Centre,
+                        Origin = Anchor.Centre,
+                    },
                 }
             });
         }
