@@ -19,6 +19,7 @@ namespace osu.Game.Tests.Visual.UserInterface
         public TestSceneUserListToolbar()
         {
             UserListToolbar toolbar;
+            OsuSpriteText relationshipType;
             OsuSpriteText sort;
             OsuSpriteText displayStyle;
 
@@ -35,11 +36,13 @@ namespace osu.Game.Tests.Visual.UserInterface
                 Spacing = new Vector2(0, 5),
                 Children = new Drawable[]
                 {
+                    relationshipType = new OsuSpriteText(),
                     sort = new OsuSpriteText(),
                     displayStyle = new OsuSpriteText()
                 }
             });
 
+            toolbar.RelationshipType.BindValueChanged(relationship => relationshipType.Text = $"Relationship: {relationship.NewValue}", true);
             toolbar.SortCriteria.BindValueChanged(criteria => sort.Text = $"Criteria: {criteria.NewValue}", true);
             toolbar.DisplayStyle.BindValueChanged(style => displayStyle.Text = $"Style: {style.NewValue}", true);
         }

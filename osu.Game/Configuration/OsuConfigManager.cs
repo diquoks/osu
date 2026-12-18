@@ -242,6 +242,7 @@ namespace osu.Game.Configuration
             // intentionally uses `DateTime?` and not `DateTimeOffset?` because the latter fails due to `DateTimeOffset` not implementing `IConvertible`
             SetDefault(OsuSetting.LastOnlineTagsPopulation, (DateTime?)null);
 
+            SetDefault(OsuSetting.DashboardUserRelationshipType, UserRelationshipType.All);
             SetDefault(OsuSetting.DashboardSortMode, UserSortCriteria.LastVisit);
             SetDefault(OsuSetting.DashboardDisplayStyle, OverlayPanelDisplayStyle.Card);
 
@@ -482,6 +483,7 @@ namespace osu.Game.Configuration
 
         AutomaticallyAdjustBeatmapOffset,
 
+        DashboardUserRelationshipType,
         DashboardSortMode,
         DashboardDisplayStyle,
 

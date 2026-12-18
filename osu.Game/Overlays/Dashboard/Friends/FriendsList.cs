@@ -1,6 +1,7 @@
 // Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using osu.Framework.Allocation;
@@ -19,6 +20,7 @@ namespace osu.Game.Overlays.Dashboard.Friends
     public partial class FriendsList : CompositeDrawable
     {
         public readonly IBindable<OnlineStatus> StatusFilter = new Bindable<OnlineStatus>();
+        public readonly IBindable<UserRelationshipType> RelationshipType = new Bindable<UserRelationshipType>();
         public readonly IBindable<UserSortCriteria> SortCriteria = new Bindable<UserSortCriteria>();
         public readonly IBindable<string> SearchText = new Bindable<string>();
 
@@ -27,11 +29,11 @@ namespace osu.Game.Overlays.Dashboard.Friends
 
         private readonly IBindableDictionary<int, UserPresence> friendPresences = new BindableDictionary<int, UserPresence>();
         private readonly OverlayPanelDisplayStyle style;
-        private readonly APIUser[] friends;
+        private readonly APIRelation[] friends;
 
         private FriendsSearchContainer searchContainer = null!;
 
-        public FriendsList(OverlayPanelDisplayStyle style, APIUser[] friends)
+        public FriendsList(OverlayPanelDisplayStyle style, APIRelation[] friends)
         {
             this.style = style;
             this.friends = friends;
@@ -49,7 +51,7 @@ namespace osu.Game.Overlays.Dashboard.Friends
                 AutoSizeAxes = Axes.Y,
                 Spacing = new Vector2(style == OverlayPanelDisplayStyle.Card ? 10 : 2),
                 SortCriteria = { BindTarget = SortCriteria },
-                ChildrenEnumerable = friends.Select(createUserPanel)
+                ChildrenEnumerable = friends.Select(f => createUserPanel(f.TargetUser!))
             };
         }
 
@@ -61,7 +63,8 @@ namespace osu.Game.Overlays.Dashboard.Friends
             friendPresences.BindCollectionChanged(onFriendPresencesChanged);
 
             SearchText.BindValueChanged(onSearchTextChanged, true);
-            StatusFilter.BindValueChanged(onStatusFilterChanged, true);
+            StatusFilter.BindValueChanged(_ => updatePanelVisibilities(), true);
+            RelationshipType.BindValueChanged(_ => updatePanelVisibilities(), true);
         }
 
         private void onFriendPresencesChanged(object? sender, NotifyDictionaryChangedEventArgs<int, UserPresence> e)
@@ -80,29 +83,31 @@ namespace osu.Game.Overlays.Dashboard.Friends
             searchContainer.SearchTerm = search.NewValue;
         }
 
-        private void onStatusFilterChanged(ValueChangedEvent<OnlineStatus> status)
-        {
-            updatePanelVisibilities();
-        }
-
         private void updatePanelVisibilities()
         {
             foreach (var panel in searchContainer)
             {
-                switch (StatusFilter.Value)
+                bool matchesStatusFilter = StatusFilter.Value switch
                 {
-                    case OnlineStatus.All:
-                        panel.CanBeShown.Value = true;
-                        break;
+                    OnlineStatus.All => true,
+                    OnlineStatus.Online => friendPresences.ContainsKey(panel.User.OnlineID),
+                    OnlineStatus.Offline => !friendPresences.ContainsKey(panel.User.OnlineID),
+                    _ => throw new ArgumentOutOfRangeException(),
+                };
 
-                    case OnlineStatus.Online:
-                        panel.CanBeShown.Value = friendPresences.ContainsKey(panel.User.OnlineID);
-                        break;
-
-                    case OnlineStatus.Offline:
-                        panel.CanBeShown.Value = !friendPresences.ContainsKey(panel.User.OnlineID);
-                        break;
+                if (!matchesStatusFilter)
+                {
+                    panel.CanBeShown.Value = false;
+                    continue;
                 }
+
+                panel.CanBeShown.Value = RelationshipType.Value switch
+                {
+                    UserRelationshipType.All => true,
+                    UserRelationshipType.Mutual => friends.Single(f => f.TargetID == panel.User.Id).Mutual,
+                    UserRelationshipType.NonMutual => !friends.Single(f => f.TargetID == panel.User.Id).Mutual,
+                    _ => throw new ArgumentOutOfRangeException(),
+                };
             }
         }
 

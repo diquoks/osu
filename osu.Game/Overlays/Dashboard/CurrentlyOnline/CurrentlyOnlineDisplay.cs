@@ -97,7 +97,7 @@ namespace osu.Game.Overlays.Dashboard.CurrentlyOnline
                                         PlaceholderText = HomeStrings.SearchPlaceholder,
                                     },
                                     Empty(),
-                                    userListToolbar = new UserListToolbar(supportsBrickMode: false)
+                                    userListToolbar = new UserListToolbar(supportsRelationshipFilter: false, supportsBrickMode: false)
                                     {
                                         Anchor = Anchor.CentreRight,
                                         Origin = Anchor.CentreRight,

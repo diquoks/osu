@@ -97,7 +97,7 @@ namespace osu.Game.Overlays.Dashboard.UserSearch
                                                     PlaceholderText = HomeStrings.SearchPlaceholder,
                                                 },
                                                 Empty(),
-                                                userListToolbar = new UserListToolbar(supportsBrickMode: true, supportsSort: false)
+                                                userListToolbar = new UserListToolbar(supportsRelationshipFilter: false, supportsSort: false)
                                                 {
                                                     Anchor = Anchor.CentreRight,
                                                     Origin = Anchor.CentreRight,

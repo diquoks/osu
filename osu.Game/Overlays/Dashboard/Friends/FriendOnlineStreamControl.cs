@@ -2,8 +2,10 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Linq;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
+using osu.Game.Configuration;
 using osu.Game.Online.API;
 using osu.Game.Online.API.Requests.Responses;
 using osu.Game.Online.Metadata;
@@ -15,6 +17,7 @@ namespace osu.Game.Overlays.Dashboard.Friends
     {
         private readonly IBindableDictionary<int, UserPresence> friendPresences = new BindableDictionary<int, UserPresence>();
         private readonly IBindableList<APIRelation> apiFriends = new BindableList<APIRelation>();
+        private readonly Bindable<UserRelationshipType> relationshipType = new Bindable<UserRelationshipType>();
         private readonly BindableInt countAll = new BindableInt();
         private readonly BindableInt countOnline = new BindableInt();
         private readonly BindableInt countOffline = new BindableInt();
@@ -24,6 +27,9 @@ namespace osu.Game.Overlays.Dashboard.Friends
 
         [Resolved]
         private MetadataClient metadataClient { get; set; } = null!;
+
+        [Resolved]
+        private OsuConfigManager config { get; set; } = null!;
 
         public FriendOnlineStreamControl()
         {
@@ -45,6 +51,9 @@ namespace osu.Game.Overlays.Dashboard.Friends
             friendPresences.BindTo(metadataClient.FriendPresences);
             friendPresences.BindCollectionChanged(onFriendPresencesChanged);
 
+            config.BindWith(OsuSetting.DashboardUserRelationshipType, relationshipType);
+            relationshipType.BindValueChanged(_ => updateCounts());
+
             updateCounts();
         }
 
@@ -61,17 +70,28 @@ namespace osu.Game.Overlays.Dashboard.Friends
 
         private void updateCounts()
         {
-            countAll.Value = apiFriends.Count;
-            countOnline.Value = 0;
-            countOffline.Value = 0;
-
-            foreach (var user in apiFriends)
+            var suitableFriends = relationshipType.Value switch
             {
+                UserRelationshipType.All => apiFriends,
+                UserRelationshipType.Mutual => apiFriends.Where(f => f.Mutual),
+                UserRelationshipType.NonMutual => apiFriends.Where(f => !f.Mutual),
+                _ => throw new ArgumentOutOfRangeException(),
+            };
+
+            int total = 0;
+            int online = 0;
+
+            foreach (var user in suitableFriends)
+            {
+                total++;
+
                 if (friendPresences.ContainsKey(user.TargetID))
-                    countOnline.Value++;
-                else
-                    countOffline.Value++;
+                    online++;
             }
+
+            countAll.Value = total;
+            countOnline.Value = online;
+            countOffline.Value = total - online;
         }
 
         protected override OverlayStreamItem<OnlineStatus> CreateStreamItem(OnlineStatus value)

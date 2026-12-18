@@ -12,6 +12,8 @@ namespace osu.Game.Overlays.Dashboard.Friends
 {
     public partial class UserListToolbar : CompositeDrawable
     {
+        public Bindable<UserRelationshipType> RelationshipType => relationshipTypeControl.Current;
+
         public Bindable<UserSortCriteria> SortCriteria => sortControl.Current;
 
         public Bindable<OverlayPanelDisplayStyle> DisplayStyle => styleControl.Current;
@@ -20,10 +22,11 @@ namespace osu.Game.Overlays.Dashboard.Friends
 
         private readonly bool supportsBrickMode;
 
+        private readonly UserRelationshipTypeTabControl relationshipTypeControl;
         private readonly UserSortTabControl sortControl;
-        private readonly OverlayPanelDisplayStyleControl styleControl;
+        private readonly UserPanelDisplayStyleTabControl styleControl;
 
-        public UserListToolbar(bool supportsBrickMode = true, bool supportsSort = true)
+        public UserListToolbar(bool supportsRelationshipFilter = true, bool supportsSort = true, bool supportsBrickMode = true)
         {
             this.supportsBrickMode = supportsBrickMode;
 
@@ -32,20 +35,37 @@ namespace osu.Game.Overlays.Dashboard.Friends
             AddInternal(new FillFlowContainer
             {
                 AutoSizeAxes = Axes.Both,
-                Direction = FillDirection.Horizontal,
-                Spacing = new Vector2(10, 0),
+                Direction = FillDirection.Vertical,
+                Spacing = new Vector2(0, 5),
                 Children = new Drawable[]
                 {
-                    sortControl = new UserSortTabControl
+                    relationshipTypeControl = new UserRelationshipTypeTabControl
                     {
-                        Alpha = supportsSort ? 1 : 0,
-                        Anchor = Anchor.Centre,
-                        Origin = Anchor.Centre,
+                        Alpha = supportsRelationshipFilter ? 1 : 0,
+                        Anchor = Anchor.CentreRight,
+                        Origin = Anchor.CentreRight,
                     },
-                    styleControl = new OverlayPanelDisplayStyleControl(supportsBrickMode)
+                    new FillFlowContainer
                     {
-                        Anchor = Anchor.Centre,
-                        Origin = Anchor.Centre,
+                        AutoSizeAxes = Axes.Both,
+                        Anchor = Anchor.CentreRight,
+                        Origin = Anchor.CentreRight,
+                        Direction = FillDirection.Horizontal,
+                        Spacing = new Vector2(10, 0),
+                        Children = new Drawable[]
+                        {
+                            sortControl = new UserSortTabControl
+                            {
+                                Alpha = supportsSort ? 1 : 0,
+                                Anchor = Anchor.Centre,
+                                Origin = Anchor.Centre,
+                            },
+                            styleControl = new UserPanelDisplayStyleTabControl(supportsBrickMode)
+                            {
+                                Anchor = Anchor.Centre,
+                                Origin = Anchor.Centre,
+                            }
+                        }
                     }
                 }
             });
@@ -54,6 +74,7 @@ namespace osu.Game.Overlays.Dashboard.Friends
         [BackgroundDependencyLoader]
         private void load(OsuConfigManager config)
         {
+            config.BindWith(OsuSetting.DashboardUserRelationshipType, RelationshipType);
             config.BindWith(OsuSetting.DashboardSortMode, SortCriteria);
             config.BindWith(OsuSetting.DashboardDisplayStyle, configDisplayStyle);
         }
