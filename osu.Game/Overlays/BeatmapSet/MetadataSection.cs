@@ -9,7 +9,6 @@ using osu.Framework.Graphics.Containers;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
-using osuTK;
 using osuTK.Graphics;
 
 namespace osu.Game.Overlays.BeatmapSet
@@ -60,14 +59,14 @@ namespace osu.Game.Overlays.BeatmapSet
                 RelativeSizeAxes = Axes.X,
                 AutoSizeAxes = Axes.Y,
 
-                Margin = new MarginPadding { Top = 15 },
-                Spacing = new Vector2(5),
+                Margin = new MarginPadding { Bottom = 10 },
                 Children = new Drawable[]
                 {
                     new Container
                     {
                         RelativeSizeAxes = Axes.X,
                         AutoSizeAxes = Axes.Y,
+                        Margin = new MarginPadding { Vertical = 5 },
                         Child = new OsuSpriteText
                         {
                             Text = type.GetLocalisableDescription(),
