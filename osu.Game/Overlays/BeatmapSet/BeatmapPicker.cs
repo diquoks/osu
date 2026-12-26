@@ -23,7 +23,6 @@ using osu.Game.Graphics.Sprites;
 using osu.Game.Online.API.Requests.Responses;
 using osu.Game.Resources.Localisation.Web;
 using osu.Game.Rulesets;
-using osu.Game.Utils;
 using osuTK;
 
 namespace osu.Game.Overlays.BeatmapSet
@@ -53,9 +52,6 @@ namespace osu.Game.Overlays.BeatmapSet
                 updateDisplay();
             }
         }
-
-        [Resolved]
-        private OsuColour colours { get; set; } = null!;
 
         public BeatmapPicker()
         {
@@ -91,7 +87,7 @@ namespace osu.Game.Overlays.BeatmapSet
                                 Difficulties = new DifficultiesContainer
                                 {
                                     AutoSizeAxes = Axes.Both,
-                                    OnLostHover = () => showBeatmap(Beatmap.Value, withStarRating: false),
+                                    OnLostHover = () => showBeatmap(Beatmap.Value),
                                 },
                             }
                         },
@@ -100,6 +96,7 @@ namespace osu.Game.Overlays.BeatmapSet
                             RelativeSizeAxes = Axes.X,
                             AutoSizeAxes = Axes.Y,
                             TextAnchor = Anchor.BottomLeft,
+                            LineSpacing = 0.5f, // matches visually
                         },
                         new FillFlowContainer
                         {
@@ -126,7 +123,7 @@ namespace osu.Game.Overlays.BeatmapSet
 
             Beatmap.ValueChanged += b =>
             {
-                showBeatmap(b.NewValue, withStarRating: Difficulties.Any(d => d.IsHovered));
+                showBeatmap(b.NewValue);
                 updateDifficultyButtons();
             };
         }
@@ -170,10 +167,7 @@ namespace osu.Game.Overlays.BeatmapSet
                                                             .Select(b => new DifficultySelectorButton(b, b.Convert ? new RulesetInfo { OnlineID = 0 } : null)
                                                             {
                                                                 State = DifficultySelectorState.NotSelected,
-                                                                OnHovered = beatmap =>
-                                                                {
-                                                                    showBeatmap(beatmap, withStarRating: true);
-                                                                },
+                                                                OnHovered = showBeatmap,
                                                                 OnClicked = beatmap => { Beatmap.Value = beatmap; },
                                                             });
             }
@@ -200,9 +194,15 @@ namespace osu.Game.Overlays.BeatmapSet
             updateDifficultyButtons();
         }
 
-        private void showBeatmap(APIBeatmap? beatmapInfo, bool withStarRating)
+        private void showBeatmap(APIBeatmap? beatmapInfo)
         {
             infoContainer.Clear();
+
+            infoContainer.AddArbitraryDrawable(new StarRatingDisplay(beatmapInfo != null ? new StarDifficulty(beatmapInfo.StarRating, beatmapInfo.MaxCombo ?? 0) : default, StarRatingDisplaySize.Small)
+            {
+                Margin = new MarginPadding { Top = 3, Bottom = -3 },
+            });
+            infoContainer.AddArbitraryDrawable(Empty().With(e => e.Width = 5));
 
             infoContainer.AddText(beatmapInfo?.DifficultyName ?? string.Empty, s => s.Font = OsuFont.GetFont(size: 17, weight: FontWeight.Bold));
             infoContainer.AddArbitraryDrawable(Empty().With(e => e.Width = 5));
@@ -249,18 +249,6 @@ namespace osu.Game.Overlays.BeatmapSet
                         break;
                     }
                 }
-            }
-
-            if (withStarRating)
-            {
-                infoContainer.AddArbitraryDrawable(Empty().With(e => e.Width = 5));
-                infoContainer.AddText(
-                    LocalisableString.Interpolate($"{BeatmapsetsStrings.ShowStatsStars} {beatmapInfo?.StarRating.FormatStarRating()}"),
-                    t =>
-                    {
-                        t.Font = OsuFont.GetFont(size: 11, weight: FontWeight.Bold);
-                        t.Colour = colours.Yellow;
-                    });
             }
         }
 
