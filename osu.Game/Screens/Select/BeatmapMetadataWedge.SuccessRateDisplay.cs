@@ -42,7 +42,7 @@ namespace osu.Game.Screens.Select
                 }
             }
 
-            public LocalisableString TooltipText => $"{data.passes:N0} / {data.plays:N0}";
+            public LocalisableString TooltipText => BeatmapsetsStrings.ShowInfoSuccessRatePlays(data.passes.ToLocalisableString(@"N0"), data.plays.ToLocalisableString(@"N0")).ToQuantity(data.plays);
 
             public SuccessRateDisplay()
             {
