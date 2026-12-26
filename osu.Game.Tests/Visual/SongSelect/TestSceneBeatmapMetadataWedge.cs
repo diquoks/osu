@@ -72,6 +72,7 @@ namespace osu.Game.Tests.Visual.SongSelect
             {
                 var (working, online) = createTestBeatmap();
 
+                online.Result!.Rating = 0;
                 online.Result!.Ratings = Array.Empty<int>();
 
                 Beatmap.Value = working;
@@ -90,6 +91,7 @@ namespace osu.Game.Tests.Visual.SongSelect
             {
                 var (working, online) = createTestBeatmap();
 
+                online.Result!.Rating = 0;
                 online.Result!.Ratings = Array.Empty<int>();
                 online.Result!.Beatmaps.Single().FailTimes = null;
 
@@ -245,6 +247,7 @@ namespace osu.Game.Tests.Visual.SongSelect
                 OnlineID = working.BeatmapSetInfo.OnlineID,
                 Genre = new BeatmapSetOnlineGenre { Id = 15, Name = "Pop" },
                 Language = new BeatmapSetOnlineLanguage { Id = 15, Name = "English" },
+                Rating = 5,
                 Ratings = Enumerable.Range(0, 11).ToArray(),
                 Beatmaps = new[]
                 {
