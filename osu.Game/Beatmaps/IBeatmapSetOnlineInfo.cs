@@ -97,6 +97,11 @@ namespace osu.Game.Beatmaps
         int? TrackId { get; }
 
         /// <summary>
+        /// Tags of beatmap packs containing this beatmap set.
+        /// </summary>
+        string[]? PackTags { get; }
+
+        /// <summary>
         /// Average user rating for this beatmap set.
         /// </summary>
         double Rating { get; }
