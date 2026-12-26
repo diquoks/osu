@@ -6,7 +6,9 @@ using osu.Framework.Allocation;
 using osu.Framework.Extensions.LocalisationExtensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Cursor;
 using osu.Framework.Graphics.Shapes;
+using osu.Framework.Localisation;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Overlays;
@@ -17,20 +19,24 @@ namespace osu.Game.Screens.Select
 {
     public partial class BeatmapMetadataWedge
     {
-        public partial class UserRatingDisplay : CompositeDrawable
+        public partial class UserRatingDisplay : CompositeDrawable, IHasTooltip
         {
             private readonly OsuSpriteText negativeText;
             private readonly OsuSpriteText positiveText;
             private readonly Circle backgroundBar;
             private readonly Circle positiveBar;
 
-            public int[] Data
+            private double rating;
+
+            public (double rating, int[] ratings) Data
             {
                 set
                 {
+                    rating = value.rating;
+
                     const int rating_range = 10;
 
-                    if (!value.Any())
+                    if (!value.ratings.Any())
                     {
                         negativeText.Text = 0.ToLocalisableString(@"N0");
                         positiveText.Text = 0.ToLocalisableString(@"N0");
@@ -38,7 +44,7 @@ namespace osu.Game.Screens.Select
                     }
                     else
                     {
-                        var usableRange = value.Skip(1).Take(rating_range); // adjust for API returning weird empty data at 0.
+                        int[] usableRange = value.ratings.Skip(1).Take(rating_range).ToArray(); // adjust for API returning weird empty data at 0.
 
                         int positiveCount = usableRange.Skip(rating_range / 2).Sum();
                         int totalCount = usableRange.Sum();
@@ -49,6 +55,8 @@ namespace osu.Game.Screens.Select
                     }
                 }
             }
+
+            public LocalisableString TooltipText => rating.ToLocalisableString(@"N2");
 
             public UserRatingDisplay()
             {

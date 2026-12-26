@@ -393,7 +393,7 @@ namespace osu.Game.Screens.Select
 
                 if (onlineBeatmap != null)
                 {
-                    userRatingDisplay.Data = onlineBeatmapSet.Ratings;
+                    userRatingDisplay.Data = (onlineBeatmapSet.Rating, onlineBeatmapSet.Ratings);
                     ratingSpreadDisplay.Data = onlineBeatmapSet.Ratings;
                     successRateDisplay.Data = (onlineBeatmap.PassCount, onlineBeatmap.PlayCount);
                     failRetryDisplay.Data = onlineBeatmap.FailTimes ?? new APIFailTimes();

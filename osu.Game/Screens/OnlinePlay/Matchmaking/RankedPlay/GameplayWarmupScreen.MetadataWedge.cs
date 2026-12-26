@@ -235,7 +235,7 @@ namespace osu.Game.Screens.OnlinePlay.Matchmaking.RankedPlay
                 genre.Data = (beatmapSet.Genre.Name, null);
                 language.Data = (beatmapSet.Language.Name, null);
 
-                userRatingDisplay.Data = beatmapSet.Ratings;
+                userRatingDisplay.Data = (beatmapSet.Rating, beatmapSet.Ratings);
                 ratingSpreadDisplay.Data = beatmapSet.Ratings;
                 successRateDisplay.Data = (beatmap.PassCount, beatmap.PlayCount);
                 failRetryDisplay.Data = beatmap.FailTimes ?? new APIFailTimes();
