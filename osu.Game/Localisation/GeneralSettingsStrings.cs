@@ -50,6 +50,11 @@ namespace osu.Game.Localisation
         public static LocalisableString ReleaseStream => new TranslatableString(getKey(@"release_stream"), @"Release stream");
 
         /// <summary>
+        /// "{0} (Unstable)"
+        /// </summary>
+        public static LocalisableString UnstableReleaseStream(string releaseStream) => new TranslatableString(getKey(@"unstable_release_stream"), @"{0} (Unstable)", releaseStream);
+
+        /// <summary>
         /// "Check for updates"
         /// </summary>
         public static LocalisableString CheckUpdate => new TranslatableString(getKey(@"check_update"), @"Check for updates");
