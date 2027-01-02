@@ -34,7 +34,8 @@ namespace osu.Game.Overlays.BeatmapListing
                 RelativeSizeAxes = Axes.X,
                 ColumnDimensions = new[]
                 {
-                    new Dimension(GridSizeMode.Absolute, size: 100),
+                    new Dimension(maxSize: 100),
+                    new Dimension(GridSizeMode.Absolute, size: 10),
                     new Dimension()
                 },
                 RowDimensions = new[]
@@ -51,6 +52,7 @@ namespace osu.Game.Overlays.BeatmapListing
                             AutoSizeAxes = Axes.Y,
                             Text = header
                         },
+                        Empty(),
                         filter = CreateFilter()
                     }
                 }
